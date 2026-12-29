@@ -12,31 +12,31 @@ const E_LOOK=t=>.6*E_OPEN(t)+.4*E_B(t), E_IN=bez(.5,0,.9,.6), E_LIN=t=>t;
 
 /* ---------- data ---------- */
 const G=[
-['Chore Coat','Coats',290,'100% cotton',['XS','S','M','L'],'M','Olive cotton canvas, roomy cut, / three patch pockets, horn buttons','A hardwearing coat for wet mornings, / in a canvas that softens with use.','Durable cotton canvas. Roomy fit, working pockets.',252,0,['ga',196,44,972,1080],['ba',192,28,968,1080],{t:'n',l:191,r:268,s:108,c:92}],
-['Clay Overshirt','Shirts',165,'100% cotton',['S','M','L','XL'],'M','Brushed cotton twill, straight cut, / chest pocket, curved hem','An easy layer for cool evenings, / dyed the colour of a flowerpot.','Brushed cotton twill. Straight cut, curved hem.',252,0,['ga',1388,44,2112,1080],['ba',1376,28,2124,1092],{t:'n',l:191,r:270,s:117,c:96}],
-['Allotment Dungaree','Dungarees',245,'100% cotton',['XS','S','M','L'],'M','Washed denim twill, relaxed cut, / utility pockets, adjustable straps','A hardwearing dungaree for garden work, / in a washed denim that softens with use.','Washed denim twill. Relaxed, with utility pockets.',405,1,['ga',2736,20,3104,1128],['ba',2728,12,3112,1132],{t:'p',p:[88,167,121,152,152,230,183,300,273,300,300,235,333,152,367,165,362,215,330,300,460,300,460,1385,0,1385,0,300,122,300,98,215]}],
-['Bench Apron','Aprons',95,'100% cotton',['ONE','TALL'],'ONE','Heavy cream canvas, leather strap, / two deep pockets, long ties','A long apron for potting and pruning, / with room for twine and a trowel.','Heavy cream canvas. Leather strap, deep pockets.',330,1,['ga',360,1200,812,2296],['ba',352,1196,816,2300],{t:'p',p:[0,300,20,270,60,225,135,232,140,200,175,138,181,165,163,268,306,268,306,225,287,140,318,185,342,270,460,300,460,1116,0,1116]}],
-['Striped Shirt','Shirts',115,'100% cotton',['XS','S','M','L'],'S','Striped cotton poplin, easy cut, / button-down collar, one pocket','A light shirt for hot greenhouses, / cut long enough to stay tucked in.','Cotton poplin. Breathable, easy movement.',257,0,['ga',1388,1204,2116,2276],['ba',1384,1196,2116,2284],{t:'n',l:187,r:271,s:118,c:90}],
-['Moss Trouser','Trousers',185,'100% cotton',['34','36','38','40'],'38','Dense cotton drill, wide leg, / double pleats, side pockets','A wide trouser that bends when you do, / pleated at the waist for easy kneeling.','Dense cotton drill. Pleated, with a wide leg.',345,1,['ga',2664,1180,3176,2296],['ba',2656,1176,3184,2300],{t:'y',y:113}],
-['Quilted Vest','Vests',175,'Cotton, wool fill',['XS','S','M','L'],'S','Diamond quilted cotton, light fill, / corduroy binding, two pockets','A warm layer that leaves arms free, / for digging on a frosty morning.','Diamond quilted cotton. Light, with a warm fill.',232,0,['gb',392,20,1020,1056],['bb',388,20,1020,1056],{t:'n',l:165,r:297,s:150,c:116}],
-['Cream Jumper','Knitwear',160,'100% lambswool',['S','M','L','XL'],'M','Undyed lambswool, relaxed cut, / ribbed collar, cuffs and hem','A soft jumper in its natural colour, / knitted thick enough for March.','Undyed lambswool. Relaxed, with ribbed cuffs.',254,0,['gb',1360,20,2136,1072],['bb',1360,20,2144,1068],{t:'n',l:183,r:280,s:117,c:93}],
-['Canvas Trouser','Trousers',195,'100% cotton',['34','36','38','40'],'38','Sturdy cotton canvas, wide leg, / front pleats, turn-up length','A sturdy trouser for muddy borders, / long enough to turn up twice.','Sturdy cotton canvas. Relaxed, wide leg.',340,1,['gb',2540,28,3068,1120],['bb',2532,20,3072,1124],{t:'y',y:121}],
-['Field Jacket','Coats',320,'Waxed cotton',['S','M','L','XL'],'M','Waxed navy cotton, corduroy collar, / four flap pockets, storm cuffs','A waxed jacket for all-day drizzle, / and it gets better every season.','Waxed navy cotton. Four pockets, cord collar.',264,0,['gb',232,1156,1152,2244],['bb',236,1148,1156,2244],{t:'n',l:203,r:266,s:92,c:78}],
-['Ochre Cardigan','Knitwear',210,'100% lambswool',['XS','S','M','L'],'M','Chunky lambswool rib, easy cut, / two pockets, horn buttons','A chunky cardigan for the last light, / with pockets for seed packets.','Chunky lambswool rib. Easy, with two pockets.',260,0,['gb',1336,1156,2160,2232],['bb',1328,1148,2168,2232],{t:'n',l:183,r:276,s:118,c:92}],
-['Kneeler Trouser','Trousers',190,'Cotton moleskin',['30','32','34','36'],'32','Charcoal moleskin, straight leg, / patch pockets, doubled knees','A tough trouser with doubled knees, / made for time spent on the ground.','Charcoal moleskin. Straight, with doubled knees.',350,1,['gb',2544,1156,3068,2296],['bb',2540,1148,3072,2296],{t:'y',y:119}]
+['Tuxedo Jacket','Jackets',640,'Virgin wool, satin lapels',['46','48','50','52'],'50','Black wool barathea, satin peak lapels, / one button, besom pockets','The jacket for the first dance, / cut sharp and lined in silk.','Black wool barathea. Satin peak lapels.',262,0,['g0f',0,0,719,1042],['g0b',0,0,630,1026],{t:'y',y:0}],
+['Dress Shirt','Shirts',120,'100% cotton',['38','39','40','41'],'40','Crisp white poplin, spread collar, / hidden placket, double cuffs','A shirt that stays sharp from the vows / to the last song of the night.','White cotton poplin. Spread collar, hidden placket.',250,0,['g3f',0,0,734,1015],['g3b',0,0,708,1013],{t:'y',y:0}],
+['Tuxedo Trouser','Trousers',210,'Virgin wool',['46','48','50','52'],'48','Black wool, satin side stripe, / flat front, straight leg','A straight trouser with a quiet satin stripe, / made to match the jacket.','Black wool. Satin side stripe, flat front.',345,1,['g4f',0,0,376,1102],['g4b',0,0,342,1100],{t:'y',y:0}],
+['Lace Bridal Gown','Gowns',1450,'Lace, tulle, silk lining',['XS','S','M','L'],'S','Ivory lace bodice, thin straps, / layered tulle skirt, sweep train','A gown that moves like a cloud, / lace on top, tulle all the way down.','Ivory lace and tulle. Thin straps, soft train.',410,1,['g2f',0,0,729,1086],['g2b',0,0,712,1084],{t:'y',y:0}],
+['Silk Waistcoat','Vests',170,'100% silk',['46','48','50','52'],'50','Dusty blue silk, V neckline, / five buttons, welt pockets','A touch of colour under the jacket, / in a silk that catches the light.','Dusty blue silk. Five buttons, two pockets.',235,0,['g5f',0,0,530,917],['g5b',0,0,565,924],{t:'y',y:0}],
+['Navy Suit Jacket','Jackets',390,'Wool blend',['46','48','50','52'],'50','Navy wool blend, notch lapels, / two buttons, half lined','A guest jacket that looks right / in a garden, a church or a barn.','Navy wool blend. Notch lapels, two buttons.',262,0,['g8f',0,0,647,932],['g8b',0,0,584,922],{t:'y',y:0}],
+['Linen Wide Trouser','Trousers',165,'Linen blend',['XS','S','M','L'],'S','Warm cream linen blend, high waist, / double pleats, wide leg','A wide trouser that breathes / on the warmest afternoon.','Cream linen blend. High waist, wide leg.',345,1,['g10f',0,0,471,1085],['g10b',0,0,436,1084],{t:'y',y:0}],
+['Ivory Dinner Jacket','Jackets',480,'Wool, silk lining',['46','48','50','52'],'50','Ivory wool, shawl collar, / one button, silk lining','A summer classic for the groom / and the groomsmen who stand beside him.','Ivory wool. Shawl collar, silk lining.',262,0,['g1f',0,0,677,978],['g1b',0,0,599,959],{t:'y',y:0}],
+['Bridesmaid Dress','Dresses',230,'Chiffon, lined',['XS','S','M','L'],'S','Sage green chiffon, V neckline, / thin straps, floor length','A floaty dress that dances well, / in a green that suits every season.','Sage green chiffon. V neckline, floor length.',420,1,['g6f',0,0,532,1075],['g6b',0,0,556,1088],{t:'y',y:0}],
+['Blush Midi Dress','Dresses',185,'Crepe, lined',['XS','S','M','L'],'M','Blush pink crepe, fitted bodice, / short sleeves, pleated skirt','A guest dress for the ceremony, / the toasts and the dance floor.','Blush crepe. Fitted bodice, pleated skirt.',385,1,['g7f',0,0,449,1005],['g7b',0,0,442,977],{t:'y',y:0}],
+['Satin Blouse','Tops',130,'100% satin',['XS','S','M','L'],'S','Champagne satin, soft bow collar, / long sleeves, covered buttons','A blouse that dresses up / with a skirt or wide trousers.','Champagne satin. Soft bow collar.',250,0,['g9f',0,0,605,843],['g9b',0,0,598,843],{t:'y',y:0}],
+['Lace Bolero','Cover-ups',140,'Cotton lace',['XS','S','M','L'],'S','Ivory cotton lace, cropped cut, / three-quarter sleeves','A light cover for the church, / the breeze and the evening chill.','Ivory lace. Cropped, with three-quarter sleeves.',215,0,['g11f',0,0,678,745],['g11b',0,0,794,755],{t:'y',y:0}]
 ].map((a,i)=>({i,n:a[0],c:a[1],p:a[2],comp:a[3],sz:a[4],sel:a[5],mat:a[6],tx:a[7],st:a[8],rh:a[9],tall:a[10],f:a[11],b:a[12],clip:a[13]}));
 const LK=[
-{pc:[0,4,8],who:'HER',f:['fa',72,40,632,1320],fc:405,k:['ka',140,32,720,1332],kc:372,nm:'a woman in a chore coat, striped shirt and canvas trousers with a watering can'},
-{pc:[1,3],who:'HIM',f:['fa',1412,52,1916,1316],fc:1650,k:['ka',1384,32,1892,1332],kc:1652,nm:'a man in a clay overshirt and canvas apron with a trowel'},
-{pc:[6,7,5],who:'HER',f:['fb',48,20,608,1340],fc:398,k:['kb',132,16,668,1340],kc:356,nm:'a woman in a quilted vest, cream jumper and moss trousers with a basket'},
-{pc:[9,7,11],who:'HIM',f:['fb',752,8,1272,1340],fc:1030,k:['kb',744,8,1284,1340],kc:1000,nm:'a man in a waxed field jacket, cream jumper and kneeler trousers with a garden fork'},
-{pc:[10,4,5],who:'HER',f:['fb',1440,32,1928,1340],fc:1675,k:['kb',1412,28,1916,1340],kc:1676,nm:'a woman in an ochre cardigan, striped shirt and moss trousers with a potted herb'},
-{pc:[2,7],who:'HIM',f:['fa',796,40,1248,1316],fc:1024,k:['ka',784,28,1240,1332],kc:1012,nm:'a man in denim dungarees and a cream jumper with seedlings'}
+{pc:[0,1,2],who:'HIM',f:['m0f',0,0,359,1158],fc:179.5,k:['m0k',0,0,634,1158],kc:180.0,nm:'a groom in a black tuxedo with a bow tie and a white boutonniere'},
+{pc:[3,11],who:'HER',f:['m1f',0,0,379,1089],fc:192.0,k:['m1k',0,0,431,1089],kc:243.5,nm:'a bride in a lace wedding gown and a long veil with a bouquet of roses'},
+{pc:[8],who:'HER',f:['m2f',0,0,338,1102],fc:155.5,k:['m2k',0,0,450,1102],kc:252.0,nm:'a bridesmaid in a sage green chiffon dress with a posy of eucalyptus'},
+{pc:[5,1,6],who:'HIM',f:['m3f',0,0,409,1153],fc:205.5,k:['m3k',0,0,385,1153],kc:192.0,nm:'a wedding guest in a navy suit and a white shirt carrying a gift box'},
+{pc:[9],who:'HER',f:['m4f',0,0,370,1142],fc:184.5,k:['m4k',0,0,364,1142],kc:199.0,nm:'a wedding guest in a blush pink midi dress with a clutch bag'},
+{pc:[7,4,2],who:'HIM',f:['m5f',0,0,353,1165],fc:176.0,k:['m5k',0,0,350,1165],kc:174.5,nm:'a groomsman in an ivory dinner jacket and a dusty blue waistcoat'}
 ];
 const NUM=['ONE','TWO','THREE'];
 const eur=n=>'€'+n;
-const SHEET={ga:3504,gb:3504,ba:3504,bb:3504,fa:2048,fb:2048,ka:2048,kb:2048,to:2048,bu:2048};
-const BUN=[[12,124,504,420],[520,120,1016,416],[1032,124,1528,416],[1544,120,2036,428],[12,560,504,852],[524,588,1012,856],[1032,556,1524,852],[1544,572,2040,852],[12,1020,504,1280],[524,988,1016,1280],[1032,996,1528,1280],[1544,1028,2036,1284]];
+const SHEET={"g0f": 719, "g0g": 719, "g0h": 719, "g0b": 630, "u0": 492, "g3f": 734, "g3g": 734, "g3h": 734, "g3b": 708, "u3": 492, "g4f": 376, "g4g": 376, "g4h": 376, "g4b": 342, "u4": 492, "g2f": 729, "g2g": 729, "g2h": 729, "g2b": 712, "u2": 492, "g5f": 530, "g5g": 530, "g5h": 530, "g5b": 565, "u5": 492, "g8f": 647, "g8g": 647, "g8h": 647, "g8b": 584, "u8": 492, "g10f": 471, "g10g": 471, "g10h": 471, "g10b": 436, "u10": 492, "g1f": 677, "g1g": 677, "g1h": 677, "g1b": 599, "u1": 492, "g6f": 532, "g6g": 532, "g6h": 532, "g6b": 556, "u6": 492, "g7f": 449, "g7g": 449, "g7h": 449, "g7b": 442, "u7": 492, "g9f": 605, "g9g": 605, "g9h": 605, "g9b": 598, "u9": 492, "g11f": 678, "g11g": 678, "g11h": 678, "g11b": 794, "u11": 492, "m0f": 359, "m0k": 634, "m1f": 379, "m1k": 431, "m2f": 338, "m2k": 450, "m3f": 409, "m3k": 385, "m4f": 370, "m4k": 364, "m5f": 353, "m5k": 350};
+const UFILE=["u0", "u3", "u4", "u2", "u5", "u8", "u10", "u1", "u6", "u7", "u9", "u11"],UBOX=[[492, 521], [492, 392], [492, 500], [492, 429], [492, 522], [492, 354], [492, 477], [492, 496], [492, 515], [492, 494], [492, 522], [492, 328]];
 const TOTEBOX=[72,16,976,1324];
 
 /* ---------- state ---------- */
@@ -117,18 +117,19 @@ function cut(file,nominal,jobs,cb){
     worker.postMessage({id,url,nominalW:nominal,jobs});
   });
 }
-const fileOf=(sh,half)=>'a/'+sh+(half?'_h':'')+'.webp';
+const fileOf=(sh,half)=>(sh==='to'?'a/to':'a2/'+sh)+(half&&sh!=='to'?'_h':'')+'.webp';
 function gJobs(face,stage2){ // face 0 front,1 back
   const map={};
   for(const o of O){const g=o.g,b=face?g.b:g.f,sh=b[0];
     const D=dpr*(stage2?Math.max(1,(o.openH||o.h)/o.h):1), q0=stage2?1:.5;
     const q=Math.min(o.s*D,q0), box=b.slice(1);
-    (map[sh]=map[sh]||[]).push({key:(face?'B':'F')+o.i+(stage2?'+':''),box,w:(box[2]-box[0])*q,h:(box[3]-box[1])*q});}
+    (map[sh]=map[sh]||[]).push({key:(face?'B':'F')+o.i+(stage2?'+':''),box,w:(box[2]-box[0])*q,h:(box[3]-box[1])*q});
+    if(!face)for(const t of ['g','h']){const s2=sh.slice(0,-1)+t;(map[s2]=map[s2]||[]).push({key:t.toUpperCase()+o.i+(stage2?'+':''),box,w:(box[2]-box[0])*q,h:(box[3]-box[1])*q})}}
   return map;
 }
 function onBm(key,bm){
-  const m=/^([FB])(\d+)(\+?)$/.exec(key);
-  if(m){const i=+m[2],k=m[1]+i;if(BM[k]&&BM[k].close&&BM[k]!==bm)BM[k].close();BM[k]=bm;O[i].pieces=null;paintG(O[i]);paintPg(i);return}
+  const m=/^([FBGH])(\d+)(\+?)$/.exec(key);
+  if(m){const i=+m[2],k=m[1]+i;if(BM[k]&&BM[k].close&&BM[k]!==bm)BM[k].close();BM[k]=bm;O[i].pieces=null;if(m[1]==='F'||m[1]==='B'){paintG(O[i]);paintPg(i)}return}
   BM[key]=bm;
   if(key==='to')paintTote();
   if(/^[mk]\d/.test(key)||key.startsWith('M')||key.startsWith('K'))paintModel(+key.slice(1));
@@ -145,7 +146,7 @@ async function loadAll(){
   const tq=Math.min(dpr*348*u/1308,1);
   await cut(fileOf('to'),2048,[{key:'to',box:TOTEBOX,w:904*tq,h:1308*tq}],onBm);
   const bq=Math.min(dpr*178*u/492,1);
-  await cut(fileOf('bu'),2048,BUN.map((b,i)=>({key:'U'+i,box:b,w:(b[2]-b[0])*bq,h:(b[3]-b[1])*bq})),(k,bm)=>{BM[k]=bm});
+  await Promise.all(UFILE.map((f,i)=>cut(fileOf(f),492,[{key:'U'+i,box:[0,0,492,UBOX[i][1]],w:492*bq,h:UBOX[i][1]*bq}],(k,bm)=>{BM[k]=bm})));
   const f2=gJobs(0,true),b2=gJobs(1,true);
   await Promise.all(Object.keys(f2).map(sh=>cut(fileOf(sh),SHEET[sh],f2[sh],onBm)));
   await Promise.all(Object.keys(b2).map(sh=>cut(fileOf(sh),SHEET[sh],b2[sh],onBm)));
@@ -226,14 +227,12 @@ function areas(o,wpx,hpx){
   const keep=new Path2D();keep.addPath(rect);keep.addPath(reg);
   return{hang:reg,keep,hr:'nonzero',kr:'evenodd'};
 }
-function pieces(o){ // clipped copies: garment without hanger, hanger alone
+function pieces(o){ // garment without hanger (G), hanger alone (H)
   if(o.pieces)return o.pieces;const F=BM['F'+o.i];if(!F)return null;
-  const d=o.d||1,cw=Math.round((o.w+2*P)*d),ch=Math.round((o.h+2*P)*d),ar=areas(o,o.w,o.h);
-  const mk=(path,rule,shadow)=>{const c=mkCanvas();c.width=cw;c.height=ch;const x=c.getContext('2d');x.setTransform(d,0,0,d,P*d,P*d);
-    x.save();x.clip(path,rule);if(shadow){x.shadowColor='rgba(40,28,24,.26)';x.shadowBlur=11*u*d;x.shadowOffsetX=3*u*d*0;x.shadowOffsetY=7*u*d*0}
-    x.drawImage(F,0,0,o.w,o.h);x.restore();return c};
-  const keep=mk(ar.keep,ar.kr,false),hang=mk(ar.hang,ar.hr,false);
-  // soft shadow for keep (drawn under, once)
+  const G_=BM['G'+o.i]||F,H_=BM['H'+o.i];if(!H_)return null;
+  const d=o.d||1,cw=Math.round((o.w+2*P)*d),ch=Math.round((o.h+2*P)*d);
+  const mk=bm=>{const c=mkCanvas();c.width=cw;c.height=ch;const x=c.getContext('2d');x.setTransform(d,0,0,d,P*d,P*d);x.drawImage(bm,0,0,o.w,o.h);return c};
+  const keep=mk(G_),hang=mk(H_);
   const k2=mkCanvas();k2.width=cw;k2.height=ch;const kx=k2.getContext('2d');kx.shadowColor='rgba(40,28,24,.26)';kx.shadowBlur=11*u*d;kx.shadowOffsetX=3*u*d;kx.shadowOffsetY=7*u*d;kx.drawImage(keep,0,0);
   o.pieces={keep:k2,hang};
   hang.style.cssText=`left:${-P}px;top:${-P}px;width:${o.w+2*P}px;height:${o.h+2*P}px;position:absolute`;
@@ -372,7 +371,7 @@ function mkTote(a){
   mid.style.cssText='left:0;top:0;width:100%;height:100%';
   front.className='tfront';front.style.cssText='left:0;top:0;width:100%;height:100%';
   const fc=mkCanvas();front.append(fc);
-  const lab=document.createElement('div');lab.className='lab';lab.textContent='LOAMY';lab.style.fontSize=(.27*w)+'px';front.append(lab);
+  const lab=document.createElement('div');lab.className='lab';lab.textContent='VOWS';lab.style.fontSize=(.27*w)+'px';front.append(lab);
   el.append(bk,mid,front);tl.append(el);
   const T=BM.to;
   if(T){back.width=T.width;back.height=T.height;back.getContext('2d').drawImage(T,0,0);
@@ -548,7 +547,7 @@ let panelFor=-1;
 function colsOf(idx){return LK[idx].pc}
 function panelHTML(idx){
   const l=LK[idx],pc=l.pc;
-  $('#panel').innerHTML=`<div class="pcap cap">On this plot<br>${NUM[pc.length-1]} pieces · seen on ${l.who}</div><hr><div id="cols" style="grid-template-columns:repeat(${pc.length},1fr)">`+
+  $('#panel').innerHTML=`<div class="pcap cap">The wedding party<br>${NUM[pc.length-1]} ${pc.length>1?'pieces':'piece'} · seen on ${l.who}</div><hr><div id="cols" style="grid-template-columns:repeat(${pc.length},1fr)">`+
    pc.map(i=>{const g=G[i];return `<div class="col" data-gi="${i}"><div class="pn">${g.n}</div><div class="pt">${g.st}</div><div class="pp">${eur(g.p)}</div><div class="sz" role="group" aria-label="Size, ${g.n}">${g.sz.map(s=>`<button data-cur="none" aria-pressed="${s===g.sel}">${s}</button>`).join('')}</div><button class="btn add" data-cur="none">Add</button></div>`}).join('')+
    `</div><div id="prail"><div class="bar"></div></div><button id="kit" data-cur="none"><span>Add the whole kit</span><span><s>${eur(sumOf(pc))}</s>${eur(bundle(pc))}</span></button>`;
   panelFor=idx;
