@@ -44,7 +44,7 @@ const root=document.documentElement, body=document.body;
 const shed=$('#shed'), track=$('#track'), railEl=$('#rail'), looks=$('#looks'), stage=$('#stage'), panel=$('#panel'), tl=$('#tl');
 let W=0,H=0,u=1,compact=false,dpr=Math.min(devicePixelRatio||1,2);
 const BM={}; // bitmaps
-const S={busy:false,open:null,ready:false,count:4,resizeQ:false,hover:false};
+const S={busy:false,next:null,open:null,ready:false,count:4,resizeQ:false,hover:false};
 let railY=152, P=26; // P: shadow padding (css px)
 const O=G.map(g=>({g,i:g.i,x:0,w:0,h:0,s:1,wb:0,hb:0,face:0,sw:null,ready:false,pieces:null}));
 
@@ -100,8 +100,9 @@ function kickSw(s,v){if(RM)return;s.v+=v;kick()}
 /* ---------- loader ---------- */
 let worker=null;const jobsCb=new Map();let jid=0;
 try{worker=new Worker('worker.js');worker.onmessage=e=>{const d=e.data,j=jobsCb.get(d.id);if(!j)return;
-  if(d.error){worker.terminate();worker=null;jobsCb.delete(d.id);j.fallback();return}
-  if(d.key)j.cb(d.key,d.bm);if(d.done){jobsCb.delete(d.id);j.res()}};worker.onerror=()=>{};}catch(e){worker=null}
+  if(d.error){failAll();return}
+  if(d.key)j.cb(d.key,d.bm);if(d.done){jobsCb.delete(d.id);j.res()}};worker.onerror=()=>failAll();}catch(e){worker=null}
+function failAll(){try{worker&&worker.terminate()}catch(_){}worker=null;const js=[...jobsCb.values()];jobsCb.clear();js.forEach(j=>j.fallback())}
 async function cutMain(url,nominalW,jobs,cb){
   const img=new Image();img.crossOrigin='anonymous';img.src=url;await img.decode();const k=img.naturalWidth/nominalW;
   for(const j of jobs){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(j.w));c.height=Math.max(1,Math.round(j.h));
@@ -176,7 +177,7 @@ function buildShed(){
     Object.assign(o,{gd,btn:b,gi,gh,gc});o.sw=mkSw(gi,true);o.sw.rail=true;
     b.addEventListener('click',e=>{if(S.dragged){e.preventDefault();return}gClick(o.i)});
     b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||S.open!=null)return;if(!e.movementX)return;kickSw(o.sw,clamp(-e.movementX,-26,26)*1.5)});
-    b.addEventListener('focus',()=>{if(S.open==null)ensureVisible(o)});
+    b.addEventListener('focus',()=>{if(S.open==null&&!S.busy&&b.matches(':focus-visible'))ensureVisible(o)});
   }
 }
 function layoutShed(){
@@ -273,7 +274,7 @@ shed.addEventListener('pointerdown',e=>{
 });
 addEventListener('pointermove',e=>{
   if(!DR.down)return;
-  if(DR.flip){if(Math.abs(e.clientX-DR.x0)>28&&!DR.moved){DR.moved=true;S.dragged=true;flip(S.open)}return}
+  if(DR.flip){if(Math.abs(e.clientX-DR.x0)>28&&!DR.moved&&!S.busy){DR.moved=true;S.dragged=true;flip(S.open)}return}
   const dx=e.clientX-DR.x0;
   if(!DR.moved){if(Math.abs(dx)<6)return;DR.moved=true;R.drag=true;S.dragged=true;try{shed.setPointerCapture(DR.id)}catch(_){}}
   const nt=clamp(DR.t0-dx*1.15,0,R.max),now=performance.now(),dt=Math.max(.001,(now-DR.lt)/1000);
@@ -281,7 +282,7 @@ addEventListener('pointermove',e=>{
 });
 function endDrag(){if(!DR.down)return;DR.down=false;if(R.drag){R.drag=false;kick();}setTimeout(()=>{S.dragged=false},0)}
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
-shed.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&S.open==null){e.preventDefault();R.vel=0;R.target=clamp(R.target+e.deltaX,0,R.max);kick()}},{passive:false});
+shed.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&S.open==null&&!S.busy){e.preventDefault();R.vel=0;R.target=clamp(R.target+e.deltaX,0,R.max);kick()}},{passive:false});
 function dragHidePill(){$('#pill').classList.add('gone')}
 shed.addEventListener('pointerdown',()=>{},{passive:true});
 addEventListener('pointermove',e=>{if(R.drag)dragHidePill()});
@@ -295,15 +296,17 @@ function openGeom(o){
 }
 function setOpenT(o,p,lean){const G_=o.geo;o.btn.style.transform=`translate(${G_.dx*p}px,${G_.dy*p}px) scale(${1+(G_.k-1)*p}) rotate(${lean}deg)`}
 async function gClick(i){
-  if(S.busy)return;
+  if(S.busy){S.next=i;return}
   if(S.open==null)return openG(i);
   if(S.open===i)return flip(i);
+  S.next=i;await closeG();
 }
+function drainNext(){const n=S.next;S.next=null;if(n==null)return;if(S.open==null)openG(n);else if(S.open!==n){S.next=n;closeG()}}
 async function openG(i){
   if(S.busy||S.open!=null)return;
   S.busy=true;const o=O[i],g=o.g;
   R.vel=0;R.target=R.pos;
-  o.geo=openGeom(o);o.face=0;
+  o.geo=openGeom(o);o.face=0;o.cvF.style.opacity=1;o.cvB.style.opacity=0;
   fillDetails(i);
   $$('.gd').forEach(e=>e.classList.remove('cur','dim'));
   O.forEach(q=>{const cx=q.x-R.pos+q.w/2;if(!compact&&cx>W-45*u-404*u-60*u)q.gd.classList.add('dim')});
@@ -313,19 +316,19 @@ async function openG(i){
   const lean=5*(o.i%2?-1:1)*(o.geo.dx>0?1:-1)*-1;
   await tw(.72,E_OPEN,(p)=>setOpenT(o,p,lean*Math.sin(p*TAU)),.3);
   setOpenT(o,1,0);kickSw(o.sw,18);
-  S.open=i;S.busy=false;
+  S.open=i;S.busy=false;drainNext();
 }
 async function closeG(){
   if(S.open==null||S.busy)return;
   S.busy=true;const i=S.open,o=O[i];
-  while(toteBusy())await sleep(.1);
+  while(toteBusy()||o.flipping)await sleep(.1);
   if(o.face)await flip(i,true);
   shed.classList.remove('open');shed.classList.add('back');
   const lean=4*(o.geo.dx>0?-1:1);
   await tw(.6,E_OPEN,(p)=>setOpenT(o,1-p,lean*Math.sin(p*TAU)),.34);
   o.btn.style.transform='';kickSw(o.sw,o.geo.dx>0?-20:20);
   o.gd.classList.remove('cur');$$('.gd').forEach(e=>e.classList.remove('dim'));o.btn.dataset.cur='view';
-  S.open=null;S.busy=false;
+  S.open=null;S.busy=false;drainNext();
   setTimeout(()=>{if(S.open==null)shed.classList.remove('back')},500);
 }
 async function flip(i,instant){
@@ -517,7 +520,7 @@ async function step(dir){
 }
 function go(dir,manual){if(manual)LS.man=performance.now();if(LS.busy){if(LS.q.length<3)LS.q.push(dir)}else step(dir)}
 function modelClick(i){
-  const o=slotOf(i);if(LS.dragged)return;
+  const o=slotOf(i);if(LS.dragged||LS.busy)return;
   if(o===0)return turnModel();
   if(o===1||o===-1)go(o,true);
 }
@@ -533,13 +536,14 @@ stage.addEventListener('pointerdown',e=>{if(e.button>0||LS.busy)return;SD.down=t
 addEventListener('pointermove',e=>{if(!SD.down)return;const dx=e.clientX-SD.x0;
   if(!SD.moved){if(Math.abs(dx)<6)return;SD.moved=true;LS.dragged=true;try{stage.setPointerCapture(SD.id)}catch(_){};if(LS.turned)turnModel(true)}
   LS.man=performance.now();LS.extra=clamp(dx/(dx<0?LS.dxR:LS.dxL),-1,1);updateModels()});
-addEventListener('pointerup',async()=>{
+const sdUp=async()=>{
   if(!SD.down)return;SD.down=false;
   if(SD.moved){const ex=LS.extra;LS.busy=true;
     if(Math.abs(ex)>.16){const dir=ex<0?1:-1;LS.arr=(LS.i+dir+6)%6;LS.lv=LS.i;changePanel(LS.arr);await tw(.55,E_B,p=>{LS.extra=lerp(ex,-dir,p);updateModels()});LS.i=LS.arr;LS.extra=0;LS.arr=LS.lv=null}
     else await tw(.55,E_B,p=>{LS.extra=lerp(ex,0,p);updateModels()});
     LS.extra=0;updateModels();LS.busy=false;setTimeout(()=>{LS.dragged=false},0);if(LS.q.length)step(LS.q.shift())}
-});
+};
+addEventListener('pointerup',sdUp);addEventListener('pointercancel',sdUp);
 stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>12){e.preventDefault();go(e.deltaX>0?1:-1,true)}},{passive:false});
 
 /* panel */
@@ -639,7 +643,7 @@ addEventListener('keydown',e=>{
     if(e.target.closest&&e.target.closest('input,select,textarea'))return;
     const d=e.key==='ArrowRight'?1:-1;
     const r=shed.getBoundingClientRect(),r2=looks.getBoundingClientRect();
-    if(S.open==null&&r.top<H*.5&&r.bottom>H*.5){R.vel=0;R.target=clamp(R.target+d*260*u,0,R.max);kick()}
+    if(S.open==null&&!S.busy&&r.top<H*.5&&r.bottom>H*.5){R.vel=0;R.target=clamp(R.target+d*260*u,0,R.max);kick()}
     else if(r2.top<H*.5&&r2.bottom>H*.5)go(d,true);
   }
 });
