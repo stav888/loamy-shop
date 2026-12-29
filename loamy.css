@@ -159,7 +159,7 @@ section{position:relative;overflow:hidden;background:var(--bg)}
 #cout{width:100%}
 #cnote{margin-top:8px;text-transform:none;letter-spacing:.02em}
 .ce{padding:16px 0}
-#thumbs{position:absolute;left:var(--m);top:calc(var(--u)*174);z-index:6;display:flex;flex-direction:column;gap:calc(var(--u)*10);opacity:0;pointer-events:none;transition:opacity .2s}
+#thumbs{position:absolute;left:var(--m);top:calc(var(--u)*174);z-index:20;display:flex;flex-direction:column;gap:calc(var(--u)*10);opacity:0;pointer-events:none;transition:opacity .2s}
 #shed.open #thumbs{opacity:1;pointer-events:auto;transition:opacity .32s .1s}
 #thumbs button{width:max(54px,calc(var(--u)*84));border:1px solid rgba(18,22,28,.3);padding:4px 4px 2px;background:rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;gap:0;transition:border-color .2s}
 #thumbs button[aria-pressed=true]{border-color:var(--ink);background:rgba(255,255,255,.75)}

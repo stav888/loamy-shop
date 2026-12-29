@@ -331,7 +331,7 @@ async function gClick(i){
 function drainNext(){const n=S.next;S.next=null;if(n==null)return;if(S.open==null)openG(n);else if(S.open!==n){S.next=n;closeG()}}
 async function openG(i){
   if(S.busy||S.open!=null)return;
-  S.busy=true;const o=O[i],g=o.g;
+  S.busy=true;S.opening=i;const o=O[i],g=o.g;
   R.vel=0;R.target=R.pos;
   o.geo=openGeom(o);o.face=0;o.cvF.style.opacity=1;o.cvB.style.opacity=0;
   fillDetails(i);
@@ -343,8 +343,9 @@ async function openG(i){
   const lean=5*(o.i%2?-1:1)*(o.geo.dx>0?1:-1)*-1;
   await tw(.72,E_OPEN,(p)=>setOpenT(o,p,lean*Math.sin(p*TAU)),.3);
   setOpenT(o,1,0);kickSw(o.sw,18);
-  S.open=i;S.busy=false;drainNext();
+  S.open=i;S.opening=null;S.busy=false;drainNext();
 }
+function whenOpen(fn){if(S.open!=null)return fn(S.open);if(S.opening==null)return;let n=0;const t=setInterval(()=>{if(S.open!=null){clearInterval(t);fn(S.open)}else if(S.opening==null||++n>40)clearInterval(t)},100)}
 async function closeG(){
   if(S.open==null||S.busy)return;
   S.busy=true;const i=S.open,o=O[i];
@@ -376,10 +377,10 @@ function fillDetails(i){
   $('#dflip').textContent=tr(O[i].face?'See the front':'See the back');setBtn($('#dadd'),'Add to tote');paintThumbs(i);setThumbs(O[i].face);
 }
 function syncSizes(i){$$(`.col[data-gi="${i}"] .sz button`).forEach(b=>b.setAttribute('aria-pressed',b.textContent===G[i].sel))}
-$('#hang').onclick=closeG;
-$('#dflip').onclick=()=>{if(S.open!=null)flip(S.open)};
-$('#dadd').onclick=()=>{if(S.open==null)return;const i=S.open,o=O[i];
-  addPieces([{gi:i,sec:'shed',btn:$('#dadd'),label:'Add to tote',rect:()=>o.gi.getBoundingClientRect(),hide:()=>{prepHang(o);o.gc.style.opacity=0;o.gh.style.opacity=1},show:()=>dropBack(o.gc,o.sw,()=>{o.gh.style.opacity=0})}])};
+$('#hang').onclick=()=>{if(S.opening!=null)whenOpen(()=>closeG());else closeG()};
+$('#dflip').onclick=()=>whenOpen(i=>flip(i));
+$('#dadd').onclick=()=>whenOpen(i=>{const o=O[i];
+  addPieces([{gi:i,sec:'shed',btn:$('#dadd'),label:'Add to tote',rect:()=>o.gi.getBoundingClientRect(),hide:()=>{prepHang(o);o.gc.style.opacity=0;o.gh.style.opacity=1},show:()=>dropBack(o.gc,o.sw,()=>{o.gh.style.opacity=0})}])});
 function prepHang(o){if(o.face){o.cvF.style.opacity=1;o.cvB.style.opacity=0;o.face=0;$('#dflip').textContent=tr('See the back');setThumbs(0)}pieces(o)}
 async function dropBack(el,sw,after){
   el.style.opacity=0;
@@ -690,8 +691,8 @@ function paintThumbs(i){
   });
 }
 function setThumbs(face){$('#tf').setAttribute('aria-pressed',!face);$('#tb').setAttribute('aria-pressed',!!face)}
-$('#tf').onclick=()=>{if(S.open!=null&&O[S.open].face)flip(S.open)};
-$('#tb').onclick=()=>{if(S.open!=null&&!O[S.open].face)flip(S.open)};
+$('#tf').onclick=()=>whenOpen(i=>{if(O[i].face)flip(i)});
+$('#tb').onclick=()=>whenOpen(i=>{if(!O[i].face)flip(i)});
 
 const cartEl=$('#cart'),toteBtn=$('#tote');
 const cartCount=()=>CART.reduce((a,c)=>a+c.q,0);
