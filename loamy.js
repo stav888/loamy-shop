@@ -35,6 +35,30 @@ const LK=[
 ];
 const NUM=['ONE','TWO','THREE'];
 const eur=n=>'€'+n;
+/* ---------- language ---------- */
+const HE={
+G:[
+{n:"ז'קט טוקסידו",c:"ז'קטים",comp:"צמר וירג'ין, דשי סאטן",mat:"ברטה צמר שחור, דשי סאטן מחודדים, / כפתור אחד, כיסי פתח",tx:"הז'קט לריקוד הראשון, / גזרה חדה ובטנת משי.",st:"ברטה צמר שחור. דשי סאטן מחודדים."},
+{n:"חולצה מכופתרת",c:"חולצות",comp:"100% כותנה",mat:"פופלין לבן חד, צווארון רחב, / סטרפה סמויה, חפתים כפולים",tx:"חולצה שנשארת חדה מהנדרים / ועד השיר האחרון בלילה.",st:"פופלין כותנה לבן. צווארון רחב, סטרפה סמויה."},
+{n:"מכנסי טוקסידו",c:"מכנסיים",comp:"צמר וירג'ין",mat:"צמר שחור, פס סאטן בצד, / חזית חלקה, רגל ישרה",tx:"מכנס ישר עם פס סאטן שקט, / תפור להתאים לז'קט.",st:"צמר שחור. פס סאטן בצד, חזית חלקה."},
+{n:"שמלת כלה מתחרה",c:"שמלות כלה",comp:"תחרה, טול, בטנת משי",mat:"מחוך תחרה בגוון שנהב, כתפיות דקות, / חצאית טול שכבתית, שובל",tx:"שמלה שנעה כמו ענן, / תחרה למעלה וטול עד למטה.",st:"תחרה וטול בגוון שנהב. כתפיות דקות, שובל רך."},
+{n:"אפודת משי",c:"אפודות",comp:"100% משי",mat:"משי כחול מאובק, מחשוף V, / חמישה כפתורים, כיסי פתח",tx:"נגיעת צבע מתחת לז'קט, / במשי שתופס את האור.",st:"משי כחול מאובק. חמישה כפתורים, שני כיסים."},
+{n:"ז'קט חליפה נייבי",c:"ז'קטים",comp:"תערובת צמר",mat:"תערובת צמר נייבי, דשים רגילים, / שני כפתורים, חצי בטנה",tx:"ז'קט לאורחים שנראה נכון / בגן, בכנסייה או באסם.",st:"תערובת צמר נייבי. דשים רגילים, שני כפתורים."},
+{n:"מכנסי פשתן רחבים",c:"מכנסיים",comp:"תערובת פשתן",mat:"תערובת פשתן בצבע קרם חמים, מותן גבוה, / קפלים כפולים, רגל רחבה",tx:"מכנס רחב שנושם / גם בצהריים הכי חמים.",st:"תערובת פשתן בצבע קרם. מותן גבוה, רגל רחבה."},
+{n:"ז'קט ערב שנהב",c:"ז'קטים",comp:"צמר, בטנת משי",mat:"צמר שנהב, צווארון צעיף, / כפתור אחד, בטנת משי",tx:"קלאסיקה של הקיץ לחתן / ולשושבינים שעומדים לצידו.",st:"צמר שנהב. צווארון צעיף, בטנת משי."},
+{n:"שמלת שושבינה",c:"שמלות",comp:"שיפון, מבוטנת",mat:"שיפון ירוק מרווה, מחשוף V, / כתפיות דקות, אורך רצפה",tx:"שמלה קלילה שרוקדת יפה, / בירוק שמתאים לכל עונה.",st:"שיפון ירוק מרווה. מחשוף V, אורך רצפה."},
+{n:"שמלת מידי ורודה",c:"שמלות",comp:"קרפ, מבוטנת",mat:"קרפ ורוד עדין, מחוך מותאם, / שרוולים קצרים, חצאית פליסה",tx:"שמלה לאורחת בטקס, / בנאומים ועל רחבת הריקודים.",st:"קרפ ורוד עדין. מחוך מותאם, חצאית פליסה."},
+{n:"חולצת סאטן",c:"חולצות",comp:"100% סאטן",mat:"סאטן שמפניה, צווארון פפיון רך, / שרוולים ארוכים, כפתורים מכוסים",tx:"חולצה שמתלבשת יפה / עם חצאית או מכנסיים רחבים.",st:"סאטן שמפניה. צווארון פפיון רך."},
+{n:"בולרו תחרה",c:"כיסויי כתפיים",comp:"תחרת כותנה",mat:"תחרת כותנה בגוון שנהב, גזרה קצרה, / שרוולי שלושה רבעים",tx:"כיסוי קל לכנסייה, / לרוח ולקור של הערב.",st:"תחרה בגוון שנהב. גזרה קצרה, שרוולי שלושה רבעים."}
+],
+LK:["חתן בטוקסידו שחור עם עניבת פפיון ופרח בדש","כלה בשמלת תחרה ובצעיף ארוך עם זר ורדים","שושבינה בשמלת שיפון ירוקה עם זר אקליפטוס","אורח חתונה בחליפה נייבי וחולצה לבנה עם קופסת מתנה","אורחת חתונה בשמלת מידי ורודה עם תיק קטן","שושבין בז'קט ערב שנהב ואפודה כחולה מאובקת"],
+NUM:["פריט אחד","שני פריטים","שלושה פריטים"],
+UI:{"Tote":"סל","Menu":"תפריט","The Rail":"הקולב","The Looks":"הלוקים","Wedding season, 2027":"עונת החתונות, 2027","Fourteen Linden Lane, Evermore":"רחוב לינדן 14, אברמור","Pick a piece to lift it clear.":"בחרו פריט כדי להרים אותו.","Turn it to see the stitching.":"סובבו כדי לראות את התפרים.","Pull the rail to see what else.":"גררו את הקולב כדי לראות עוד.","Hang it back":"החזר לקולב","Size":"מידה","Add to tote":"הוסף לסל","See the back":"ראה גב","See the front":"ראה חזית","Drag sideways to flip the garment.":"גררו הצידה כדי להפוך את הבגד.","Esc puts it on rail.":"Esc מחזיר לקולב.","← Drag to see the full rail →":"← גררו כדי לראות את כל הקולב →","Adding":"מוסיף","Added":"נוסף","Add":"הוסף","Back":"גב","Front":"חזית","Add the whole kit":"הוסף את כל הסט","VIEW":"צפה","DRAG":"גרור","TURN":"סובב","ADD":"הוסף","HIM":"לו","HER":"לה","Your tote":"הסל שלך","Close":"סגור","Remove":"הסר","Total":"סה\"כ","Checkout":"לתשלום","Your tote is empty.":"הסל ריק.","Demo store: checkout is not connected.":"חנות הדגמה: התשלום אינו מחובר.","Wedding wear":"בגדי חתונה","Wedding wear for the groom, the bride and every guest. Take it down from the rail, turn it over and drop it into the tote.":"בגדי חתונה לחתן, לכלה ולכל אורח. מורידים מהקולב, הופכים ומכניסים לסל.","Language":"שפה","Views":"תצוגות","Look":"לוק","Size, ":"מידה, ","Add {n} to tote":"הוסף את {n} לסל","The wedding party":"מסיבת החתונה","Tote, {c} items":"סל, {c} פריטים"}
+};
+let LANG='en';try{LANG=localStorage.getItem('vows-lang')==='he'?'he':'en'}catch(_){}
+const tr=s=>LANG==='he'&&HE.UI[s]||s;
+const gx=(g,k)=>LANG==='he'?HE.G[g.i][k]:g[k];
+const lookAria=i=>LANG==='he'?`${tr('Look')} ${i+1}: ${HE.LK[i]}`:'Look '+(i+1)+': '+LK[i].nm;
 const SHEET={"g0f": 719, "g0g": 719, "g0h": 719, "g0b": 630, "u0": 492, "g3f": 734, "g3g": 734, "g3h": 734, "g3b": 708, "u3": 492, "g4f": 376, "g4g": 376, "g4h": 376, "g4b": 342, "u4": 492, "g2f": 729, "g2g": 729, "g2h": 729, "g2b": 712, "u2": 492, "g5f": 530, "g5g": 530, "g5h": 530, "g5b": 565, "u5": 492, "g8f": 647, "g8g": 647, "g8h": 647, "g8b": 584, "u8": 492, "g10f": 471, "g10g": 471, "g10h": 471, "g10b": 436, "u10": 492, "g1f": 677, "g1g": 677, "g1h": 677, "g1b": 599, "u1": 492, "g6f": 532, "g6g": 532, "g6h": 532, "g6b": 556, "u6": 492, "g7f": 449, "g7g": 449, "g7h": 449, "g7b": 442, "u7": 492, "g9f": 605, "g9g": 605, "g9h": 605, "g9b": 598, "u9": 492, "g11f": 678, "g11g": 678, "g11h": 678, "g11b": 794, "u11": 492, "m0f": 359, "m0k": 634, "m1f": 379, "m1k": 431, "m2f": 338, "m2k": 450, "m3f": 409, "m3k": 385, "m4f": 370, "m4k": 364, "m5f": 353, "m5k": 350};
 const UFILE=["u0", "u3", "u4", "u2", "u5", "u8", "u10", "u1", "u6", "u7", "u9", "u11"],UBOX=[[492, 521], [492, 392], [492, 500], [492, 429], [492, 522], [492, 354], [492, 477], [492, 496], [492, 515], [492, 494], [492, 522], [492, 328]];
 const TOTEBOX=[72,16,976,1324];
@@ -44,7 +68,8 @@ const root=document.documentElement, body=document.body;
 const shed=$('#shed'), track=$('#track'), railEl=$('#rail'), looks=$('#looks'), stage=$('#stage'), panel=$('#panel'), tl=$('#tl');
 let W=0,H=0,u=1,compact=false,dpr=Math.min(devicePixelRatio||1,2);
 const BM={}; // bitmaps
-const S={busy:false,next:null,open:null,ready:false,count:4,resizeQ:false,hover:false};
+const S={busy:false,next:null,open:null,ready:false,resizeQ:false,hover:false};
+const CART=[3,0,1,2].map(gi=>({gi,sz:G[gi].sel,q:1}));
 let railY=152, P=26; // P: shadow padding (css px)
 const O=G.map(g=>({g,i:g.i,x:0,w:0,h:0,s:1,wb:0,hb:0,face:0,sw:null,ready:false,pieces:null}));
 
@@ -130,7 +155,7 @@ function gJobs(face,stage2){ // face 0 front,1 back
 }
 function onBm(key,bm){
   const m=/^([FBGH])(\d+)(\+?)$/.exec(key);
-  if(m){const i=+m[2],k=m[1]+i;if(BM[k]&&BM[k].close&&BM[k]!==bm)BM[k].close();BM[k]=bm;O[i].pieces=null;if(m[1]==='F'||m[1]==='B'){paintG(O[i]);paintPg(i)}return}
+  if(m){const i=+m[2],k=m[1]+i;if(BM[k]&&BM[k].close&&BM[k]!==bm)BM[k].close();BM[k]=bm;O[i].pieces=null;if(m[1]==='F'||m[1]==='B'){paintG(O[i]);paintPg(i);if(S.open===i)paintThumbs(i)}return}
   BM[key]=bm;
   if(key==='to')paintTote();
   if(/^[mk]\d/.test(key)||key.startsWith('M')||key.startsWith('K'))paintModel(+key.slice(1));
@@ -140,6 +165,7 @@ async function loadAll(){
   const half=gJobs(0,false);
   await Promise.all(Object.keys(half).map(sh=>cut(fileOf(sh,true),SHEET[sh],half[sh],onBm)));
   S.ready=true;startEntrance();
+  const bh=gJobs(1,false);const backP=Promise.all(Object.keys(bh).map(sh=>cut(fileOf(sh,true),SHEET[sh],bh[sh],onBm)));
   const mjobs=(face)=>{const mp={};LK.forEach((l,k)=>{const b=face?l.k:l.f,sh=b[0];const s=l.s*(face?1.012:1);const q=Math.min(s*dpr,1);const box=b.slice(1);
       (mp[sh]=mp[sh]||[]).push({key:(face?'K':'M')+k,box,w:(box[2]-box[0])*q,h:(box[3]-box[1])*q})});return mp};
   const mf=mjobs(0);
@@ -151,6 +177,7 @@ async function loadAll(){
   const f2=gJobs(0,true),b2=gJobs(1,true);
   await Promise.all(Object.keys(f2).map(sh=>cut(fileOf(sh),SHEET[sh],f2[sh],onBm)));
   await Promise.all(Object.keys(b2).map(sh=>cut(fileOf(sh),SHEET[sh],b2[sh],onBm)));
+  await backP;
   const mk=mjobs(1);
   await Promise.all(Object.keys(mk).map(sh=>cut(fileOf(sh),SHEET[sh],mk[sh],onBm)));
 }
@@ -168,7 +195,7 @@ function buildShed(){
   for(const o of O){
     const g=o.g;
     const gd=document.createElement('div');gd.className='gd';
-    const b=document.createElement('button');b.className='g';b.setAttribute('aria-label',`${g.n}, ${g.c}, ${eur(g.p)}`);b.dataset.cur='view';
+    const b=document.createElement('button');b.className='g';b.setAttribute('aria-label',`${gx(g,'n')}, ${gx(g,'c')}, ${eur(g.p)}`);b.dataset.cur='view';
     const gi=document.createElement('div');gi.className='gi';
     const gh=document.createElement('div');gh.className='gh';
     const gc=document.createElement('div');gc.className='gc';
@@ -276,11 +303,11 @@ addEventListener('pointermove',e=>{
   if(!DR.down)return;
   if(DR.flip){if(Math.abs(e.clientX-DR.x0)>28&&!DR.moved&&!S.busy){DR.moved=true;S.dragged=true;flip(S.open)}return}
   const dx=e.clientX-DR.x0;
-  if(!DR.moved){if(Math.abs(dx)<6)return;DR.moved=true;R.drag=true;S.dragged=true;try{shed.setPointerCapture(DR.id)}catch(_){}}
+  if(!DR.moved){if(Math.abs(dx)<(e.pointerType==="mouse"?6:12))return;DR.moved=true;R.drag=true;S.dragged=true;try{shed.setPointerCapture(DR.id)}catch(_){}}
   const nt=clamp(DR.t0-dx*1.15,0,R.max),now=performance.now(),dt=Math.max(.001,(now-DR.lt)/1000);
   const v=(nt-R.target)/dt;R.vel=lerp(R.vel,v,.5);R.target=nt;DR.lt=now;kick();
 });
-function endDrag(){if(!DR.down)return;DR.down=false;if(R.drag){R.drag=false;kick();}setTimeout(()=>{S.dragged=false},0)}
+function endDrag(){if(!DR.down)return;DR.down=false;if(R.drag){R.drag=false;kick();}setTimeout(()=>{S.dragged=false},60)}
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 shed.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&S.open==null&&!S.busy){e.preventDefault();R.vel=0;R.target=clamp(R.target+e.deltaX,0,R.max);kick()}},{passive:false});
 function dragHidePill(){$('#pill').classList.add('gone')}
@@ -332,33 +359,35 @@ async function closeG(){
   setTimeout(()=>{if(S.open==null)shed.classList.remove('back')},500);
 }
 async function flip(i,instant){
-  const o=O[i];if(o.flipping||(!BM['B'+i]&&!o.face))return;o.flipping=true;
+  const o=O[i];if(o.flipping)return;
+  if(!BM['B'+i]&&!o.face){if(o.waitB)return;o.waitB=true;for(let k=0;k<100&&!BM['B'+i]&&S.open===i;k++)await sleep(.1);o.waitB=false;if(!BM['B'+i]||S.open!==i||o.flipping)return}
+  o.flipping=true;
   const to=o.face?0:1;
   await tw(instant?0:.24,E_LIN,(p)=>{const q=to?p:1-p;o.cvF.style.opacity=1-q;o.cvB.style.opacity=q;o.gi.style.filter=`blur(${5*u*Math.sin(p*TAU)}px)`},0);
   o.gi.style.filter='';o.face=to;o.flipping=false;
-  $('#dflip').textContent=to?'See the front':'See the back';
+  $('#dflip').textContent=tr(to?'See the front':'See the back');setThumbs(to);
 }
 function fillDetails(i){
   const g=G[i];
-  $('#dc').textContent=g.c;$('#dn').textContent=g.n;$('#dm').innerHTML=g.mat.replace(' / ','<br>');
-  $('#dp').textContent=eur(g.p);$('#dt').innerHTML=g.tx.replace(' / ','<br>');$('#dk').textContent=g.comp;
+  $('#dc').textContent=gx(g,'c');$('#dn').textContent=gx(g,'n');$('#dm').innerHTML=gx(g,'mat').replace(' / ','<br>');
+  $('#dp').textContent=eur(g.p);$('#dt').innerHTML=gx(g,'tx').replace(' / ','<br>');$('#dk').textContent=gx(g,'comp');
   const ds=$('#ds');ds.innerHTML='';g.sz.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',s===g.sel);b.dataset.cur='none';
     b.onclick=()=>{g.sel=s;$$('button',ds).forEach(x=>x.setAttribute('aria-pressed',x===b));syncSizes(i)};ds.append(b)});
-  $('#dflip').textContent='See the back';setBtn($('#dadd'),'Add to tote');
+  $('#dflip').textContent=tr(O[i].face?'See the front':'See the back');setBtn($('#dadd'),'Add to tote');paintThumbs(i);setThumbs(O[i].face);
 }
 function syncSizes(i){$$(`.col[data-gi="${i}"] .sz button`).forEach(b=>b.setAttribute('aria-pressed',b.textContent===G[i].sel))}
 $('#hang').onclick=closeG;
 $('#dflip').onclick=()=>{if(S.open!=null)flip(S.open)};
 $('#dadd').onclick=()=>{if(S.open==null)return;const i=S.open,o=O[i];
   addPieces([{gi:i,sec:'shed',btn:$('#dadd'),label:'Add to tote',rect:()=>o.gi.getBoundingClientRect(),hide:()=>{prepHang(o);o.gc.style.opacity=0;o.gh.style.opacity=1},show:()=>dropBack(o.gc,o.sw,()=>{o.gh.style.opacity=0})}])};
-function prepHang(o){if(o.face){o.cvF.style.opacity=1;o.cvB.style.opacity=0;o.face=0;$('#dflip').textContent='See the back'}pieces(o)}
+function prepHang(o){if(o.face){o.cvF.style.opacity=1;o.cvB.style.opacity=0;o.face=0;$('#dflip').textContent=tr('See the back');setThumbs(0)}pieces(o)}
 async function dropBack(el,sw,after){
   el.style.opacity=0;
   await tw(.45,E_DROP,p=>{el.style.opacity=Math.min(1,p*3);el.style.transform=`translateY(${-60*u*(1-p)}px)`});
   el.style.transform='';el.style.opacity=1;if(after)after();if(sw)kickSw(sw,-26);
 }
-shed.addEventListener('click',e=>{if(S.open!=null&&!S.busy&&!e.target.closest('.g,#det,#hang,#nav')&&!S.dragged)closeG()});
-function setBtn(b,txt,busy){b.textContent=txt;b.classList.toggle('busy',!!busy)}
+shed.addEventListener('click',e=>{if(S.open!=null&&!S.busy&&!e.target.closest('.g,#det,#hang,#nav,#thumbs')&&!S.dragged)closeG()});
+function setBtn(b,txt,busy){b.textContent=tr(txt);b.classList.toggle('busy',!!busy)}
 
 /* ---------- tote ---------- */
 const TQ=[];let TRUN=false;const pendingGi=new Set();
@@ -387,7 +416,7 @@ function paintTote(){}
 function setTT(t,dy,rot,sc,sy,op){t.el.style.transform=`translate(${t.left}px,${t.top+dy}px) rotate(${rot}deg) scale(${sc},${sc*sy})`;t.el.style.opacity=op==null?1:op}
 function addPieces(list){
   for(const it of list){
-    if(pendingGi.has(it.gi))continue;pendingGi.add(it.gi);
+    if(pendingGi.has(it.gi))continue;pendingGi.add(it.gi);it.sz=G[it.gi].sel;
     setBtn(it.btn,'Adding',true);TQ.push(it);
   }
   runTote();
@@ -422,7 +451,7 @@ async function runTote(){
     await tw(.42,E_IN,p=>{const x=lerp(sx,cx,p),y=lerp(sy,cy,p),sc=lerp(1,.12,p);
       t.el.style.transform=`translate(${x-t.w/2}px,${y-t.h/2}px) scale(${sc})`;t.el.style.transformOrigin='50% 50%';t.el.style.opacity=p>.7?1-(p-.7)/.3:1});
     t.el.remove();
-    S.count+=count;$('#cnt').textContent=S.count;$('#cnt').classList.remove('pop');void $('#cnt').offsetWidth;$('#cnt').classList.add('pop');
+    items.forEach(it=>addCart(it.gi,it.sz));updateCount();$('#cnt').classList.remove('pop');void $('#cnt').offsetWidth;$('#cnt').classList.add('pop');
     for(const it of items){pendingGi.delete(it.gi);setBtn(it.btn,it.label,false);it.show()}
   }
   }finally{TRUN=false}
@@ -470,10 +499,11 @@ function layoutLooks(){
   LK.forEach((l,i)=>{
     const f=l.f,ff=f[3]-f[1],fh=f[4]-f[2];l.s=LS.S/fh;
     const e=LS.els[i],wF=ff*l.s,hF=fh*l.s,kk=l.k,wB=(kk[3]-kk[1])*l.s*1.012,hB=(kk[4]-kk[2])*l.s*1.012;
-    e.cvF.style.cssText=`left:${-(l.fc-f[1])*l.s}px;top:${-hF}px;width:${wF}px;height:${hF}px`;
-    e.cvB.style.cssText=`left:${-(l.kc-kk[1])*l.s*1.012}px;top:${-hB}px;width:${wB}px;height:${hB}px`;
+    const bL=-(l.fc-f[1])*l.s,bT=-hF;
+    e.cvF.style.cssText=`left:0;top:0;width:${wF}px;height:${hF}px`;
+    e.cvB.style.cssText=`left:${-(l.kc-kk[1])*l.s*1.012-bL}px;top:${-hB-bT}px;width:${wB}px;height:${hB}px`;
     e.sh.style.cssText=`left:${-130*u}px;top:${-12*u}px;width:${260*u}px;height:${24*u}px`;
-    e.btn.style.cssText=`left:${-(l.fc-f[1])*l.s}px;top:${-hF}px;width:${wF}px;height:${hF}px`;
+    e.btn.style.cssText=`position:absolute;display:block;left:${bL}px;top:${bT}px;width:${wF}px;height:${hF}px`;
     paintModel(i);
   });
   updateModels();
@@ -484,7 +514,7 @@ function buildModels(){
     const m=document.createElement('div');m.className='m';
     const sh=document.createElement('div');sh.className='sh';
     const mi=document.createElement('div');mi.className='mi';
-    const btn=document.createElement('button');btn.style.cssText='position:absolute;display:block';btn.setAttribute('aria-label','Look '+(i+1)+': '+l.nm);
+    const btn=document.createElement('button');btn.style.cssText='position:absolute;display:block';btn.setAttribute('aria-label',lookAria(i));
     const cvF=mkCanvas(),cvB=mkCanvas();cvB.className='mb';
     btn.append(cvF,cvB);m.append(sh,btn);stage.append(m);
     const e={m,sh,btn,cvF,cvB,face:0};LS.els[i]=e;
@@ -534,14 +564,14 @@ async function turnModel(instant){
 const SD={down:false,x0:0,moved:false,id:null};
 stage.addEventListener('pointerdown',e=>{if(e.button>0||LS.busy)return;SD.down=true;SD.x0=e.clientX;SD.moved=false;SD.id=e.pointerId;LS.dragged=false});
 addEventListener('pointermove',e=>{if(!SD.down)return;const dx=e.clientX-SD.x0;
-  if(!SD.moved){if(Math.abs(dx)<6)return;SD.moved=true;LS.dragged=true;try{stage.setPointerCapture(SD.id)}catch(_){};if(LS.turned)turnModel(true)}
+  if(!SD.moved){if(Math.abs(dx)<(e.pointerType==="mouse"?6:12))return;SD.moved=true;LS.dragged=true;try{stage.setPointerCapture(SD.id)}catch(_){};if(LS.turned)turnModel(true)}
   LS.man=performance.now();LS.extra=clamp(dx/(dx<0?LS.dxR:LS.dxL),-1,1);updateModels()});
 const sdUp=async()=>{
   if(!SD.down)return;SD.down=false;
   if(SD.moved){const ex=LS.extra;LS.busy=true;
     if(Math.abs(ex)>.16){const dir=ex<0?1:-1;LS.arr=(LS.i+dir+6)%6;LS.lv=LS.i;changePanel(LS.arr);await tw(.55,E_B,p=>{LS.extra=lerp(ex,-dir,p);updateModels()});LS.i=LS.arr;LS.extra=0;LS.arr=LS.lv=null}
     else await tw(.55,E_B,p=>{LS.extra=lerp(ex,0,p);updateModels()});
-    LS.extra=0;updateModels();LS.busy=false;setTimeout(()=>{LS.dragged=false},0);if(LS.q.length)step(LS.q.shift())}
+    LS.extra=0;updateModels();LS.busy=false;setTimeout(()=>{LS.dragged=false},60);if(LS.q.length)step(LS.q.shift())}
 };
 addEventListener('pointerup',sdUp);addEventListener('pointercancel',sdUp);
 stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>12){e.preventDefault();go(e.deltaX>0?1:-1,true)}},{passive:false});
@@ -551,9 +581,9 @@ let panelFor=-1;
 function colsOf(idx){return LK[idx].pc}
 function panelHTML(idx){
   const l=LK[idx],pc=l.pc;
-  $('#panel').innerHTML=`<div class="pcap cap">The wedding party<br>${NUM[pc.length-1]} ${pc.length>1?'pieces':'piece'} · seen on ${l.who}</div><hr><div id="cols" style="grid-template-columns:repeat(${pc.length},1fr)">`+
-   pc.map(i=>{const g=G[i];return `<div class="col" data-gi="${i}"><div class="pn">${g.n}</div><div class="pt">${g.st}</div><div class="pp">${eur(g.p)}</div><div class="sz" role="group" aria-label="Size, ${g.n}">${g.sz.map(s=>`<button data-cur="none" aria-pressed="${s===g.sel}">${s}</button>`).join('')}</div><button class="btn add" data-cur="none">Add</button><button class="btn out bk" data-cur="none">${compact?'Back':'See the back'}</button></div>`}).join('')+
-   `</div><div id="prail"><div class="bar"></div></div><button id="kit" data-cur="none"><span>Add the whole kit</span><span><s>${eur(sumOf(pc))}</s>${eur(bundle(pc))}</span></button>`;
+  $('#panel').innerHTML=`<div class="pcap cap">${tr('The wedding party')}<br>${LANG==='he'?HE.NUM[pc.length-1]+' · על '+tr(l.who):NUM[pc.length-1]+' '+(pc.length>1?'pieces':'piece')+' · seen on '+l.who}</div><hr><div id="cols" style="grid-template-columns:repeat(${pc.length},1fr)">`+
+   pc.map(i=>{const g=G[i];return `<div class="col" data-gi="${i}"><div class="pn">${gx(g,'n')}</div><div class="pt">${gx(g,'st')}</div><div class="pp">${eur(g.p)}</div><div class="sz" role="group" aria-label="${tr('Size, ')}${gx(g,'n')}">${g.sz.map(s=>`<button data-cur="none" aria-pressed="${s===g.sel}">${s}</button>`).join('')}</div><button class="btn add" data-cur="none">${tr('Add')}</button><button class="btn out bk" data-cur="none">${bkTxt(false)}</button></div>`}).join('')+
+   `</div><div id="prail"><div class="bar"></div></div><button id="kit" data-cur="none"><span>${tr('Add the whole kit')}</span><span><s>${eur(sumOf(pc))}</s>${eur(bundle(pc))}</span></button>`;
   panelFor=idx;
 }
 const sumOf=pc=>pc.reduce((a,i)=>a+G[i].p,0), bundle=pc=>Math.round(sumOf(pc)*.93/5)*5;
@@ -565,7 +595,7 @@ function buildPanelGarments(idx,drop){
   pc.forEach((gi,j)=>{
     const o=O[gi],col=cols[j].getBoundingClientRect();
     const kk=compact?Math.min(.55,(col.width/o.w)*.95):.55;
-    const el=document.createElement('button');el.className='pg';el.dataset.cur='add';el.dataset.gi=gi;el.setAttribute('aria-label',`Add ${o.g.n} to tote`);
+    const el=document.createElement('button');el.className='pg';el.dataset.cur='add';el.dataset.gi=gi;el.setAttribute('aria-label',tr('Add {n} to tote').replace('{n}',gx(o.g,'n')));
     const inn=document.createElement('div');inn.style.cssText='position:absolute;inset:0;transform-origin:50% 0';
     const cv=mkCanvas();cv.style.position='absolute';inn.append(cv);el.append(inn);
     const w=o.w*kk,h=o.h*kk;
@@ -582,7 +612,7 @@ function buildPanelGarments(idx,drop){
   $$('.col').forEach((c,j)=>{const gi=pc[j];
     $$('.sz button',c).forEach(b=>b.onclick=()=>{G[gi].sel=b.textContent;syncSizes(gi);if(S.open===gi)$$('#ds button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===G[gi].sel))});
     $('.add',c).onclick=()=>addPanel([gi]);
-    const bk=$('.bk',c);bk.onclick=()=>{const x=(pgs[gi]||[])[0];if(!x||!BM['B'+gi])return;const to=!x.back;pgs[gi].forEach(q=>{q.back=to;drawPg(q)});bk.textContent=compact?(to?'Front':'Back'):(to?'See the front':'See the back')};
+    const bk=$('.bk',c);bk.onclick=()=>{const x=(pgs[gi]||[])[0];if(!x||!BM['B'+gi])return;const to=!x.back;pgs[gi].forEach(q=>{q.back=to;drawPg(q)});bk.textContent=bkTxt(to)};
   });
   $('#kit').onclick=()=>addPanel(pc);
 }
@@ -608,7 +638,7 @@ async function changePanel(idx){
   buildPanelGarments(idx,true);
 }
 function setupPanel(){panelHTML(LS.i);buildPanelGarments(LS.i,false)}
-panel.addEventListener('pointerenter',()=>{LS.hover=true});panel.addEventListener('pointerleave',()=>{LS.hover=false});
+panel.addEventListener('pointerenter',()=>{LS.hover=true});panel.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")LS.hover=false});looks.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")LS.man=performance.now()+8000},true);
 let lookVisible=false;new IntersectionObserver(es=>{lookVisible=es[0].isIntersecting},{threshold:.4}).observe(looks);
 let hold=0;setInterval(()=>{
   if(RM)return;
@@ -628,17 +658,17 @@ addEventListener('pointermove',e=>{
     const s=e.target.closest('#shed,#stage');kind=s?'drag':null}
   if(S.open!=null&&kind==='drag')kind=null;
   const map={view:['VIEW',1],drag:['DRAG',0],turn:['TURN',0],add:['ADD',1]};
-  if(kind&&map[kind]){curEl.textContent=map[kind][0];curEl.classList.toggle('acc',!!map[kind][1]);curEl.classList.add('show')}else curEl.classList.remove('show');
+  if(kind&&map[kind]){curEl.textContent=tr(map[kind][0]);curEl.classList.toggle('acc',!!map[kind][1]);curEl.classList.add('show')}else curEl.classList.remove('show');
   kick();
 },{passive:true});
 document.addEventListener('pointerleave',()=>curEl.classList.remove('show'));
 const menu=$('#menu'),mp=$('#mpanel');
 function setMenu(on){menu.setAttribute('aria-expanded',on);mp.classList.toggle('on',on);mp.setAttribute('aria-hidden',!on)}
-menu.onclick=e=>{e.stopPropagation();setMenu(menu.getAttribute('aria-expanded')!=='true')};
+menu.onclick=e=>{e.stopPropagation();setCart(false);setMenu(menu.getAttribute('aria-expanded')!=='true')};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))setMenu(false)});
 $$('#mpanel a,#logo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=a.getAttribute('href');(h==='#top'?document.documentElement:$(h)).scrollIntoView({behavior:RM?'auto':'smooth'})}));
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(mp.classList.contains('on'))return setMenu(false);if(S.open!=null)closeG()}
+  if(e.key==='Escape'){if(cartEl.classList.contains('on'))return setCart(false);if(mp.classList.contains('on'))return setMenu(false);if(S.open!=null)closeG()}
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     if(e.target.closest&&e.target.closest('input,select,textarea'))return;
     const d=e.key==='ArrowRight'?1:-1;
@@ -648,12 +678,63 @@ addEventListener('keydown',e=>{
   }
 });
 
+/* ---------- thumbnails, tote panel, language ---------- */
+const bkTxt=to=>tr(compact?(to?'Front':'Back'):(to?'See the front':'See the back'));
+function paintThumbs(i){
+  [['#tf','F'],['#tb','B']].forEach(([sel,k])=>{
+    const cv=$(sel+' canvas'),bm=BM[k+i];if(!cv)return;
+    const bw=cv.width=Math.round(76*dpr),bh=cv.height=Math.round(92*dpr);
+    const x=cv.getContext('2d');x.clearRect(0,0,bw,bh);if(!bm)return;
+    const r=Math.min((bw-8)/bm.width,(bh-8)/bm.height),w=bm.width*r,h=bm.height*r;
+    x.imageSmoothingQuality='high';x.drawImage(bm,(bw-w)/2,(bh-h)/2,w,h);
+  });
+}
+function setThumbs(face){$('#tf').setAttribute('aria-pressed',!face);$('#tb').setAttribute('aria-pressed',!!face)}
+$('#tf').onclick=()=>{if(S.open!=null&&O[S.open].face)flip(S.open)};
+$('#tb').onclick=()=>{if(S.open!=null&&!O[S.open].face)flip(S.open)};
+
+const cartEl=$('#cart'),toteBtn=$('#tote');
+const cartCount=()=>CART.reduce((a,c)=>a+c.q,0);
+function addCart(gi,sz){const c=CART.find(x=>x.gi===gi&&x.sz===sz);c?c.q++:CART.push({gi,sz,q:1})}
+function setCart(on){cartEl.classList.toggle('on',on);if(!on&&cartEl.contains(document.activeElement))toteBtn.focus();cartEl.setAttribute('aria-hidden',!on);toteBtn.setAttribute('aria-expanded',on);if(on)setMenu(false)}
+function updateCount(){const n=cartCount();$('#cnt').textContent=n;toteBtn.setAttribute('aria-label',tr('Tote, {c} items').replace('{c}',n));renderCart()}
+function renderCart(){
+  const tot=CART.reduce((a,x)=>a+x.q*G[x.gi].p,0);
+  cartEl.innerHTML=`<div class="ch"><h2>${tr('Your tote')}</h2><button id="cclose" aria-label="${tr('Close')}">✕</button></div>`+
+  (CART.length?CART.map((x,k)=>`<div class="ci"><div class="cn">${gx(G[x.gi],'n')}</div><div class="cpz">${eur(G[x.gi].p*x.q)}</div><div class="cm">${x.sz} × ${x.q}</div><button class="crm" data-k="${k}">${tr('Remove')}</button></div>`).join('')+
+   `<div class="ct"><span>${tr('Total')}</span><span>${eur(tot)}</span></div><button class="btn" id="cout">${tr('Checkout')}</button><p id="cnote" class="cap" aria-live="polite"></p>`:`<p class="ce">${tr('Your tote is empty.')}</p>`);
+  cartEl.setAttribute('aria-label',tr('Your tote'));
+}
+cartEl.addEventListener('click',e=>{
+  if(e.target.closest('#cclose')){setCart(false);toteBtn.focus();return}
+  const rm=e.target.closest('.crm');
+  if(rm){const x=CART[+rm.dataset.k];if(!x)return;if(--x.q<=0)CART.splice(+rm.dataset.k,1);updateCount();const f=$('.crm',cartEl)||$('#cclose');f.focus();return}
+  if(e.target.closest('#cout'))$('#cnote').textContent=tr('Demo store: checkout is not connected.');
+});
+toteBtn.addEventListener('click',e=>{e.stopPropagation();setCart(!cartEl.classList.contains('on'))});
+document.addEventListener('click',e=>{if(cartEl.classList.contains('on')&&!e.composedPath().some(n=>n===cartEl||n===toteBtn))setCart(false)});
+
+function applyLang(rebuild){
+  root.lang=LANG;root.classList.toggle('he',LANG==='he');
+  $$('[data-t]').forEach(e=>{if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=e.dataset.en.split('<br>').map(tr).join('<br>')});
+  $$('[data-ta]').forEach(e=>{if(e.dataset.ena==null)e.dataset.ena=e.getAttribute('aria-label');e.setAttribute('aria-label',tr(e.dataset.ena))});
+  document.title='VOWS | '+tr('Wedding wear');
+  const md=$('meta[name=description]');if(md){if(md.dataset.en==null)md.dataset.en=md.content;md.content=tr(md.dataset.en)}
+  const lb=$('#lang');lb.textContent=LANG==='he'?'EN':'עב';lb.setAttribute('aria-label',LANG==='he'?'Switch to English':'החלף לעברית');lb.lang=LANG==='he'?'en':'he';
+  O.forEach(o=>o.btn.setAttribute('aria-label',`${gx(o.g,'n')}, ${gx(o.g,'c')}, ${eur(o.g.p)}`));
+  LS.els.forEach((e,i)=>e.btn.setAttribute('aria-label',lookAria(i)));
+  if(S.open!=null&&!pendingGi.has(S.open))fillDetails(S.open);
+  updateCount();
+  if(rebuild)(async()=>{while(toteBusy()||LS.busy)await sleep(.2);rebuildPanel()})();
+}
+$('#lang').onclick=()=>{LANG=LANG==='he'?'en':'he';try{localStorage.setItem('vows-lang',LANG)}catch(_){}applyLang(true)};
+
 /* ---------- init / resize ---------- */
 function layout(){calcU();layoutShed();layoutLooks();if(panelFor>=0)rebuildPanel();kick()}
 function rebuildPanel(){panelHTML(LS.i);buildPanelGarments(LS.i,false)}
-let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{while(S.busy||LS.busy||toteBusy())await new Promise(r=>setTimeout(r,200));if(S.open!=null){await closeG()}layout()},150)});
+let rt=0,lastW=innerWidth,lastH=innerHeight;addEventListener('resize',()=>{if(innerWidth===lastW&&Math.abs(innerHeight-lastH)<150)return;lastW=innerWidth;lastH=innerHeight;clearTimeout(rt);rt=setTimeout(async()=>{while(S.busy||LS.busy||toteBusy())await new Promise(r=>setTimeout(r,200));if(S.open!=null){await closeG()}layout()},150)});
 body.classList.add('pre');
-calcU();buildShed();layoutShed();layoutLooks();setupPanel();
+calcU();buildShed();layoutShed();layoutLooks();setupPanel();updateCount();applyLang();
 loadAll().catch(console.error);
 setTimeout(()=>{if(!entered){S.ready=true;startEntrance()}},6000);
 })();
