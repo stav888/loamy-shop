@@ -242,7 +242,7 @@ function pieces(o){ // garment without hanger (G), hanger alone (H)
 const pgs={}; // panel garments
 function paintPg(i){const p=pgs[i];if(!p)return;p.forEach(x=>drawPg(x))}
 function drawPg(x){
-  const o=O[x.i],F=BM['F'+x.i];if(!F)return;
+  const o=O[x.i],F=(x.back&&BM['B'+x.i])||BM['F'+x.i];if(!F)return;
   const w=o.w*x.k,h=o.h*x.k,pad=P*x.k,d=Math.min(dpr,F.height/h);
   x.cv.width=Math.round((w+2*pad)*d);x.cv.height=Math.round((h+2*pad)*d);
   x.cv.style.cssText=`left:${-pad}px;top:${-pad}px;width:${w+2*pad}px;height:${h+2*pad}px`;
@@ -548,7 +548,7 @@ function colsOf(idx){return LK[idx].pc}
 function panelHTML(idx){
   const l=LK[idx],pc=l.pc;
   $('#panel').innerHTML=`<div class="pcap cap">The wedding party<br>${NUM[pc.length-1]} ${pc.length>1?'pieces':'piece'} · seen on ${l.who}</div><hr><div id="cols" style="grid-template-columns:repeat(${pc.length},1fr)">`+
-   pc.map(i=>{const g=G[i];return `<div class="col" data-gi="${i}"><div class="pn">${g.n}</div><div class="pt">${g.st}</div><div class="pp">${eur(g.p)}</div><div class="sz" role="group" aria-label="Size, ${g.n}">${g.sz.map(s=>`<button data-cur="none" aria-pressed="${s===g.sel}">${s}</button>`).join('')}</div><button class="btn add" data-cur="none">Add</button></div>`}).join('')+
+   pc.map(i=>{const g=G[i];return `<div class="col" data-gi="${i}"><div class="pn">${g.n}</div><div class="pt">${g.st}</div><div class="pp">${eur(g.p)}</div><div class="sz" role="group" aria-label="Size, ${g.n}">${g.sz.map(s=>`<button data-cur="none" aria-pressed="${s===g.sel}">${s}</button>`).join('')}</div><button class="btn add" data-cur="none">Add</button><button class="btn out bk" data-cur="none">${compact?'Back':'See the back'}</button></div>`}).join('')+
    `</div><div id="prail"><div class="bar"></div></div><button id="kit" data-cur="none"><span>Add the whole kit</span><span><s>${eur(sumOf(pc))}</s>${eur(bundle(pc))}</span></button>`;
   panelFor=idx;
 }
@@ -578,6 +578,7 @@ function buildPanelGarments(idx,drop){
   $$('.col').forEach((c,j)=>{const gi=pc[j];
     $$('.sz button',c).forEach(b=>b.onclick=()=>{G[gi].sel=b.textContent;syncSizes(gi);if(S.open===gi)$$('#ds button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===G[gi].sel))});
     $('.add',c).onclick=()=>addPanel([gi]);
+    const bk=$('.bk',c);bk.onclick=()=>{const x=(pgs[gi]||[])[0];if(!x||!BM['B'+gi])return;const to=!x.back;pgs[gi].forEach(q=>{q.back=to;drawPg(q)});bk.textContent=compact?(to?'Front':'Back'):(to?'See the front':'See the back')};
   });
   $('#kit').onclick=()=>addPanel(pc);
 }

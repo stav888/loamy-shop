@@ -139,3 +139,4 @@ section{position:relative;overflow:hidden;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pre #head,.pre .lowtxt{opacity:0}
 .open #pill{opacity:0;pointer-events:none}
+.col .bk{margin-top:calc(var(--u)*6)}
